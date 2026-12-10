@@ -73,12 +73,12 @@ function AuthPage() {
             />
             {mode === "signup" && <div className="text-[10px] text-muted-foreground mt-1">Min 8 chars, 1 uppercase, 1 number.</div>}
           </label>
-          <button disabled={busy} className="y2k-button hot w-full justify-center" type="submit">
+          <button data-testid={mode === "signin" ? "login-submit" : "signup-submit"} disabled={busy} className="y2k-button hot w-full justify-center" type="submit">
             {busy ? "loading…" : mode === "signin" ? "★ log in ★" : "★ create my page ★"}
           </button>
           <p className="text-center text-xs">
             {mode === "signin" ? "no account?" : "already a member?"}{" "}
-            <button type="button" className="y2k-link" onClick={()=>setMode(mode === "signin" ? "signup" : "signin")}>
+            <button data-testid={mode === "signin" ? "tab-signup" : "tab-login"} type="button" className="y2k-link" onClick={()=>setMode(mode === "signin" ? "signup" : "signin")}>
               {mode === "signin" ? "sign up here" : "log in"}
             </button>
           </p>

@@ -82,7 +82,7 @@ export function PostCard({ post }: { post: FeedPost }) {
   }
 
   return (
-    <article className="y2k-panel">
+    <article data-testid="post-card" className="y2k-panel">
       <div className="y2k-titlebar">
         <span>
           {post.author_username ? (

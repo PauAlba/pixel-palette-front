@@ -155,7 +155,7 @@ export function ProfileView({ profile, theme, editable, onUpdated }: {
           {/* LEFT COLUMN: about + customization */}
           <aside className="space-y-3">
             <div className="y2k-panel">
-              <div className="y2k-titlebar">@{profile.username}</div>
+              <h1 className="y2k-titlebar m-0 text-base font-normal">@{profile.username}</h1>
               <div className="p-3 text-center bg-paper space-y-2">
                 {profile.avatar_url ? (
                   <img src={profile.avatar_url} alt="" className="mx-auto w-40 h-40 object-cover border-2 border-foreground"/>
@@ -166,7 +166,7 @@ export function ProfileView({ profile, theme, editable, onUpdated }: {
                 )}
                 <div className="font-display text-xl">{profile.display_name || profile.username}</div>
                 <div className="text-xs italic">mood: {profile.mood}</div>
-                <div className="text-[11px] text-muted-foreground">member since {new Date(profile.created_at).toLocaleDateString()}</div>
+                <div className="text-[11px] opacity-80">member since {new Date(profile.created_at).toLocaleDateString()}</div>
                 <div className="flex justify-center gap-2 text-xs">
                   <span><b>{followers}</b> followers</span>
                   <span><b>{following}</b> following</span>
@@ -177,7 +177,7 @@ export function ProfileView({ profile, theme, editable, onUpdated }: {
                   </button>
                 )}
                 {editable && (
-                  <button className="y2k-button cyan w-full justify-center" onClick={()=>setEditing((s)=>!s)}>
+                  <button data-cy="edit-page-btn" className="y2k-button cyan w-full justify-center" onClick={()=>setEditing((s)=>!s)}>
                     {editing ? "close editor" : "✎ edit my page"}
                   </button>
                 )}
@@ -193,7 +193,7 @@ export function ProfileView({ profile, theme, editable, onUpdated }: {
               <div className="y2k-titlebar lime">favorite artists</div>
               <div className="p-3 bg-paper flex flex-wrap gap-1">
                 {(profile.favorite_artists ?? []).map((a) => <span key={a} className="y2k-chip">★ {a}</span>)}
-                {(!profile.favorite_artists || profile.favorite_artists.length === 0) && <span className="text-xs text-muted-foreground">none listed</span>}
+                {(!profile.favorite_artists || profile.favorite_artists.length === 0) && <span className="text-xs opacity-80">none listed</span>}
               </div>
             </div>
 
@@ -211,15 +211,15 @@ export function ProfileView({ profile, theme, editable, onUpdated }: {
               <form onSubmit={saveEdit} className="y2k-panel">
                 <div className="y2k-titlebar">customize.exe</div>
                 <div className="p-4 bg-paper grid md:grid-cols-2 gap-3 text-sm">
-                  <label><span className="font-bold">display name</span><input className="y2k-input" value={p.display_name ?? ""} onChange={(e)=>setP({...p, display_name: e.target.value})}/></label>
-                  <label><span className="font-bold">mood</span><input className="y2k-input" value={p.mood ?? ""} onChange={(e)=>setP({...p, mood: e.target.value})}/></label>
-                  <label className="md:col-span-2"><span className="font-bold">avatar url</span><input className="y2k-input" value={p.avatar_url ?? ""} onChange={(e)=>setP({...p, avatar_url: e.target.value})}/></label>
-                  <label className="md:col-span-2"><span className="font-bold">bio</span><textarea className="y2k-input min-h-24" value={p.bio} onChange={(e)=>setP({...p, bio: e.target.value})}/></label>
-                  <label className="md:col-span-2"><span className="font-bold">favorite artists (comma separated)</span><input className="y2k-input" value={favs} onChange={(e)=>setFavs(e.target.value)}/></label>
-                  <label><span className="font-bold">background color</span><input type="color" className="y2k-input h-10" value={t.background_color} onChange={(e)=>setT({...t, background_color: e.target.value})}/></label>
-                  <label><span className="font-bold">text color</span><input type="color" className="y2k-input h-10" value={t.text_color} onChange={(e)=>setT({...t, text_color: e.target.value})}/></label>
-                  <label><span className="font-bold">accent color</span><input type="color" className="y2k-input h-10" value={t.accent_color} onChange={(e)=>setT({...t, accent_color: e.target.value})}/></label>
-                  <label><span className="font-bold">link color</span><input type="color" className="y2k-input h-10" value={t.link_color} onChange={(e)=>setT({...t, link_color: e.target.value})}/></label>
+                  <label><span className="font-bold">display name</span><input data-cy="display-name-input" className="y2k-input" value={p.display_name ?? ""} onChange={(e)=>setP({...p, display_name: e.target.value})}/></label>
+                  <label><span className="font-bold">mood</span><input data-cy="mood-input" className="y2k-input" value={p.mood ?? ""} onChange={(e)=>setP({...p, mood: e.target.value})}/></label>
+                  <label className="md:col-span-2"><span className="font-bold">avatar url</span><input data-cy="avatar-input" className="y2k-input" value={p.avatar_url ?? ""} onChange={(e)=>setP({...p, avatar_url: e.target.value})}/></label>
+                  <label className="md:col-span-2"><span className="font-bold">bio</span><textarea data-cy="bio-input" className="y2k-input min-h-24" value={p.bio} onChange={(e)=>setP({...p, bio: e.target.value})}/></label>
+                  <label className="md:col-span-2"><span className="font-bold">favorite artists (comma separated)</span><input data-cy="artists-input" className="y2k-input" value={favs} onChange={(e)=>setFavs(e.target.value)}/></label>
+                  <label><span className="font-bold">background color</span><input data-cy="bg-color-input" type="color" className="y2k-input h-10" value={t.background_color} onChange={(e)=>setT({...t, background_color: e.target.value})}/></label>
+                  <label><span className="font-bold">text color</span><input data-cy="text-color-input" type="color" className="y2k-input h-10" value={t.text_color} onChange={(e)=>setT({...t, text_color: e.target.value})}/></label>
+                  <label><span className="font-bold">accent color</span><input data-cy="accent-color-input" type="color" className="y2k-input h-10" value={t.accent_color} onChange={(e)=>setT({...t, accent_color: e.target.value})}/></label>
+                  <label><span className="font-bold">link color</span><input data-cy="link-color-input" type="color" className="y2k-input h-10" value={t.link_color} onChange={(e)=>setT({...t, link_color: e.target.value})}/></label>
                   <label><span className="font-bold">font</span>
                     <select className="y2k-input" value={t.font_family} onChange={(e)=>setT({...t, font_family: e.target.value})}>
                       <option value='Verdana, Tahoma, sans-serif'>Verdana</option>
@@ -236,7 +236,7 @@ export function ProfileView({ profile, theme, editable, onUpdated }: {
                   </label>
                   <label className="md:col-span-2"><span className="font-bold">music link (optional)</span><input className="y2k-input" value={t.music_url ?? ""} onChange={(e)=>setT({...t, music_url: e.target.value})}/></label>
                   <label className="md:col-span-2"><span className="font-bold">custom css (advanced)</span><textarea className="y2k-input font-mono min-h-24" value={t.custom_css} onChange={(e)=>setT({...t, custom_css: e.target.value})}/></label>
-                  <button className="y2k-button hot md:col-span-2 justify-center" type="submit">★ save changes ★</button>
+                  <button data-cy="save-profile-btn" className="y2k-button hot md:col-span-2 justify-center" type="submit">★ save changes ★</button>
                 </div>
               </form>
             )}
@@ -268,10 +268,10 @@ export function ProfileView({ profile, theme, editable, onUpdated }: {
                     <li key={g.id} className="border-b border-dashed border-foreground/30 pb-1">
                       <Link to="/u/$username" params={{ username: g.author_username ?? "" }} className="y2k-link font-bold">@{g.author_username}</Link>
                       : {g.message}
-                      <span className="text-[10px] text-muted-foreground"> — {new Date(g.created_at).toLocaleDateString()}</span>
+                      <span className="text-[10px] opacity-80"> — {new Date(g.created_at).toLocaleDateString()}</span>
                     </li>
                   ))}
-                  {guest.length === 0 && <li className="text-xs text-muted-foreground">no signatures yet</li>}
+                  {guest.length === 0 && <li className="text-xs opacity-80">no signatures yet</li>}
                 </ul>
               </div>
             </div>

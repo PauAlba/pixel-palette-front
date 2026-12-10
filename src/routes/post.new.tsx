@@ -62,7 +62,7 @@ function NewPost() {
           </label>
           <label className="block text-sm">
             <span className="font-bold">title (optional)</span>
-            <input className="y2k-input" value={title} onChange={(e)=>setTitle(e.target.value)} />
+            <input data-testid="post-title-input" className="y2k-input" value={title} onChange={(e)=>setTitle(e.target.value)} />
           </label>
           <label className="block text-sm">
             <span className="font-bold">image url (optional)</span>
@@ -70,13 +70,13 @@ function NewPost() {
           </label>
           <label className="block text-sm">
             <span className="font-bold">your words</span>
-            <textarea className="y2k-input min-h-40" value={content} onChange={(e)=>setContent(e.target.value)} />
+            <textarea data-testid="post-content-textarea" className="y2k-input min-h-40" value={content} onChange={(e)=>setContent(e.target.value)} />
           </label>
           <label className="block text-sm">
             <span className="font-bold">tags (comma separated)</span>
             <input className="y2k-input" value={tags} onChange={(e)=>setTags(e.target.value)} placeholder="poetry, sad, midnight"/>
           </label>
-          <button disabled={busy} className="y2k-button hot w-full justify-center">{busy ? "posting…" : "★ publish ★"}</button>
+          <button data-testid="post-submit-btn" disabled={busy} className="y2k-button hot w-full justify-center">{busy ? "posting…" : "★ publish ★"}</button>
         </form>
       </div>
     </div>
