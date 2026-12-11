@@ -28,10 +28,6 @@ function UserPage() {
       
       const t = await apiFetch<any>(`/themes/${username}`).catch(() => ({ custom_css: "", background_pattern: "none" }));
       let finalTheme = t || { custom_css: "", background_pattern: "none" };
-      try {
-        const local = localStorage.getItem(`theme_${username}`);
-        if (local) finalTheme = { ...finalTheme, ...JSON.parse(local) };
-      } catch (e) {}
       
       setProfile(p); 
       setTheme(finalTheme);

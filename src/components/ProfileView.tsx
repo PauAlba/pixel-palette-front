@@ -5,18 +5,13 @@ import { useAuth } from "@/contexts/AuthContext";
 import { toast } from "sonner";
 import { PostCard, type FeedPost } from "./PostCard";
 import { Heart, UserPlus, UserMinus } from "lucide-react";
+import { normalizeTheme, themePayload, readableOn, PATTERNS, FONTS, PRESETS, type Theme } from "@/lib/theme";
 
 type Profile = {
   id: string; username: string; display_name: string | null; bio: string;
   mood: string | null; avatar_url: string | null; favorite_artists: string[] | null;
   created_at: string;
 };
-type Theme = {
-  background_color: string; text_color: string; accent_color: string; link_color: string;
-  font_family: string; background_pattern: string; cursor_style: string; custom_css: string; music_url: string | null;
-};
-
-const PATTERNS = ["none","hearts","stars","glitter","leopard","checker","stripes","grid"];
 
 export function ProfileView({ profile, theme, editable, onUpdated }: {
   profile: Profile; theme: Theme; editable: boolean; onUpdated?: () => void;
@@ -32,11 +27,11 @@ export function ProfileView({ profile, theme, editable, onUpdated }: {
   // edit state
   const [editing, setEditing] = useState(false);
   const [p, setP] = useState(profile);
-  const [t, setT] = useState(theme);
+  const [t, setT] = useState<Theme>(() => normalizeTheme(theme));
   const [favs, setFavs] = useState((profile.favorite_artists ?? []).join(", "));
 
   useEffect(() => {
-    setT(theme);
+    setT(normalizeTheme(theme));
   }, [theme]);
 
   useEffect(() => {
@@ -93,7 +88,6 @@ export function ProfileView({ profile, theme, editable, onUpdated }: {
     e.preventDefault();
     const favArr = favs.split(",").map(s=>s.trim()).filter(Boolean);
     try {
-      localStorage.setItem(`theme_${p.username}`, JSON.stringify(t));
       const profilePayload: any = {};
       if (p.display_name) profilePayload.display_name = p.display_name;
       if (p.bio) profilePayload.bio = p.bio;
@@ -106,14 +100,9 @@ export function ProfileView({ profile, theme, editable, onUpdated }: {
         body: JSON.stringify(profilePayload)
       });
 
-      const themePayload: any = {};
-      if (t.custom_css) themePayload.customCss = t.custom_css;
-      if (t.background_pattern) themePayload.backgroundPattern = t.background_pattern;
-      if (t.music_url && t.music_url.startsWith('http')) themePayload.musicUrl = t.music_url;
-
       await apiFetch(`/themes/me`, {
         method: "PUT",
-        body: JSON.stringify(themePayload)
+        body: JSON.stringify(themePayload(t))
       });
     } catch (err: any) {
       return toast.error(err.message);
@@ -139,7 +128,17 @@ export function ProfileView({ profile, theme, editable, onUpdated }: {
     }
   }
 
-  const patternClass = `pattern-${t.background_pattern || "hearts"}`;
+  const pattern = (PATTERNS as readonly string[]).includes(t.background_pattern) ? t.background_pattern : "none";
+  const patternClass = `pf-pattern pf-pat-${pattern} pf-scope${t.title_color ? " pf-has-title" : ""}`;
+  const cardVars = {
+    ["--pf-bg" as any]: t.background_color,
+    ["--pf-accent" as any]: t.accent_color,
+    ...(t.card_color && { ["--pf-card" as any]: t.card_color }),
+    ...(t.card_text_color && { ["--pf-card-fg" as any]: t.card_text_color }),
+    ...(t.title_color && { ["--pf-title" as any]: t.title_color }),
+    ...(t.title_text_color && { ["--pf-title-fg" as any]: t.title_text_color }),
+    ...(t.border_color && { ["--pf-border" as any]: t.border_color }),
+  } as React.CSSProperties;
   const wrapStyle: React.CSSProperties = {
     backgroundColor: t.background_color,
     color: t.text_color,
@@ -148,8 +147,8 @@ export function ProfileView({ profile, theme, editable, onUpdated }: {
 
   return (
     <div className="border-4 border-foreground" style={wrapStyle}>
-      <div className={`${patternClass} p-4`}>
-        <style>{`a { color: ${t.link_color}; } .pf-accent { background:${t.accent_color}; color:#1b063b; } ${t.custom_css || ""}`}</style>
+      <div className={`${patternClass} p-4`} style={cardVars}>
+        <style>{`a { color: ${t.link_color}; } .pf-accent { background:${t.accent_color}; color:${readableOn(t.accent_color)}; } ${t.custom_css || ""}`}</style>
 
         <div className="grid lg:grid-cols-[280px_1fr] gap-4">
           {/* LEFT COLUMN: about + customization */}
@@ -211,6 +210,14 @@ export function ProfileView({ profile, theme, editable, onUpdated }: {
               <form onSubmit={saveEdit} className="y2k-panel">
                 <div className="y2k-titlebar">customize.exe</div>
                 <div className="p-4 bg-paper grid md:grid-cols-2 gap-3 text-sm">
+                  <div className="md:col-span-2">
+                    <span className="font-bold">quick themes</span>
+                    <div className="flex flex-wrap gap-2 mt-1">
+                      {PRESETS.map(pr => (
+                        <button key={pr.name} type="button" className="y2k-button" onClick={()=>setT({...t, ...pr.theme})}>{pr.name}</button>
+                      ))}
+                    </div>
+                  </div>
                   <label><span className="font-bold">display name</span><input data-cy="display-name-input" className="y2k-input" value={p.display_name ?? ""} onChange={(e)=>setP({...p, display_name: e.target.value})}/></label>
                   <label><span className="font-bold">mood</span><input data-cy="mood-input" className="y2k-input" value={p.mood ?? ""} onChange={(e)=>setP({...p, mood: e.target.value})}/></label>
                   <label className="md:col-span-2"><span className="font-bold">avatar url</span><input data-cy="avatar-input" className="y2k-input" value={p.avatar_url ?? ""} onChange={(e)=>setP({...p, avatar_url: e.target.value})}/></label>
@@ -222,11 +229,7 @@ export function ProfileView({ profile, theme, editable, onUpdated }: {
                   <label><span className="font-bold">link color</span><input data-cy="link-color-input" type="color" className="y2k-input h-10" value={t.link_color} onChange={(e)=>setT({...t, link_color: e.target.value})}/></label>
                   <label><span className="font-bold">font</span>
                     <select className="y2k-input" value={t.font_family} onChange={(e)=>setT({...t, font_family: e.target.value})}>
-                      <option value='Verdana, Tahoma, sans-serif'>Verdana</option>
-                      <option value='Tahoma, sans-serif'>Tahoma</option>
-                      <option value='"Courier New", monospace'>Courier New</option>
-                      <option value='"Comic Sans MS", cursive'>Comic Sans</option>
-                      <option value='Georgia, serif'>Georgia</option>
+                      {FONTS.map(f => <option key={f.value} value={f.value}>{f.label}</option>)}
                     </select>
                   </label>
                   <label><span className="font-bold">background pattern</span>
@@ -234,6 +237,21 @@ export function ProfileView({ profile, theme, editable, onUpdated }: {
                       {PATTERNS.map(x => <option key={x} value={x}>{x}</option>)}
                     </select>
                   </label>
+                  <div className="md:col-span-2 grid grid-cols-2 sm:grid-cols-5 gap-2">
+                    <span className="col-span-full font-bold">cards (the boxes)</span>
+                    {([
+                      ["card background", "card_color", "#ffffff"],
+                      ["card text", "card_text_color", "#1b063b"],
+                      ["title bar", "title_color", "#ff2bb1"],
+                      ["title text", "title_text_color", "#ffffff"],
+                      ["border", "border_color", "#2a0a3a"],
+                    ] as const).map(([label, key, fallback]) => (
+                      <label key={key} className="text-xs"><span>{label}</span>
+                        <input data-cy={`${key}-input`} type="color" className="y2k-input h-10" value={t[key] || fallback} onChange={(e)=>setT({...t, [key]: e.target.value})}/>
+                      </label>
+                    ))}
+                    <button type="button" className="y2k-button col-span-full justify-center" onClick={()=>setT({...t, card_color: "", card_text_color: "", title_color: "", title_text_color: "", border_color: ""})}>reset cards to default</button>
+                  </div>
                   <label className="md:col-span-2"><span className="font-bold">music link (optional)</span><input className="y2k-input" value={t.music_url ?? ""} onChange={(e)=>setT({...t, music_url: e.target.value})}/></label>
                   <label className="md:col-span-2"><span className="font-bold">custom css (advanced)</span><textarea className="y2k-input font-mono min-h-24" value={t.custom_css} onChange={(e)=>setT({...t, custom_css: e.target.value})}/></label>
                   <button data-cy="save-profile-btn" className="y2k-button hot md:col-span-2 justify-center" type="submit">★ save changes ★</button>

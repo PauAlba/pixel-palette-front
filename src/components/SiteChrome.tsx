@@ -1,5 +1,6 @@
 import { Link, useRouter } from "@tanstack/react-router";
 import { useAuth } from "@/contexts/AuthContext";
+import { ServerWakeNotice } from "@/components/ServerWakeNotice";
 import { Sparkles, Heart, User, LogOut, Home, Compass, BookHeart } from "lucide-react";
 
 export function SiteHeader() {
@@ -8,6 +9,7 @@ export function SiteHeader() {
 
   return (
     <header className="border-b-4 border-foreground bg-primary text-primary-foreground">
+      <ServerWakeNotice />
       <div className="pattern-stars">
         <div className="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between flex-wrap gap-2">
           <Link to="/" className="!no-underline flex items-center gap-2">
@@ -18,7 +20,7 @@ export function SiteHeader() {
           <nav className="flex items-center gap-1 flex-wrap text-sm">
             <Link to="/" className="y2k-button"><Home size={14}/>home</Link>
             <Link to="/explore" className="y2k-button cyan"><Compass size={14}/>explore</Link>
-            <Link to="/guestbook" className="y2k-button"><BookHeart size={14}/>guestbook</Link>
+            <Link to="/guestbook" className="y2k-button"><BookHeart size={14}/>the wall</Link>
             {user ? (
               <>
                 <Link to="/profile" className="y2k-button hot"><User size={14}/>my page</Link>

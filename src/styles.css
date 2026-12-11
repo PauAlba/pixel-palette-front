@@ -204,3 +204,42 @@
   0%{filter:hue-rotate(0deg)} 100%{filter:hue-rotate(360deg)}
 }
 .y2k-rainbow { animation: y2k-rainbow 4s linear infinite; }
+
+/* ───────── Patrones de perfil: el dibujo toma el accent color y el fondo toma el background color ───────── */
+.pf-pattern { position: relative; isolation: isolate; background-color: var(--pf-bg, #ffd6ec); }
+.pf-pattern::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-color: var(--pf-accent, #ff2bb1);
+  -webkit-mask-image: var(--pf-mask, none); mask-image: var(--pf-mask, none);
+  -webkit-mask-size: var(--pf-size, auto); mask-size: var(--pf-size, auto);
+  -webkit-mask-repeat: var(--pf-repeat, repeat); mask-repeat: var(--pf-repeat, repeat);
+  -webkit-mask-composite: var(--pf-wk-composite, source-over); mask-composite: var(--pf-composite, add);
+  opacity: var(--pf-opacity, 1);
+}
+.pf-pat-none::before { display: none; }
+.pf-pat-hearts  { --pf-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Cg fill='%23000'%3E%3Cpath transform='translate(4 4) scale(.7)' d='M12 21 C-2 11 3 1 12 7.5 C21 1 26 11 12 21Z'/%3E%3Cpath transform='translate(26 26) scale(.7)' d='M12 21 C-2 11 3 1 12 7.5 C21 1 26 11 12 21Z'/%3E%3C/g%3E%3C/svg%3E"); --pf-size: 44px 44px; --pf-opacity: .55; }
+.pf-pat-stars   { --pf-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='%23000'%3E%3Cpath transform='translate(3 3) scale(.8)' d='M10 0 L12.6 7 L20 7.6 L14.3 12.3 L16.2 19.6 L10 15.6 L3.8 19.6 L5.7 12.3 L0 7.6 L7.4 7Z'/%3E%3Cpath transform='translate(30 28) scale(.55)' d='M10 0 L12.6 7 L20 7.6 L14.3 12.3 L16.2 19.6 L10 15.6 L3.8 19.6 L5.7 12.3 L0 7.6 L7.4 7Z'/%3E%3C/g%3E%3C/svg%3E"); --pf-size: 48px 48px; --pf-opacity: .6; }
+.pf-pat-leopard { --pf-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cellipse cx='20' cy='20' rx='11' ry='8' transform='rotate(-25 20 20)' fill='none' stroke='%23000' stroke-width='4.2' stroke-linecap='round' stroke-dasharray='22 7 14 6'/%3E%3Cellipse cx='60' cy='32' rx='10' ry='9' transform='rotate(35 60 32)' fill='none' stroke='%23000' stroke-width='4.2' stroke-linecap='round' stroke-dasharray='18 6 20 5'/%3E%3Cellipse cx='32' cy='62' rx='11' ry='8' transform='rotate(10 32 62)' fill='none' stroke='%23000' stroke-width='4.2' stroke-linecap='round' stroke-dasharray='20 8 16 6'/%3E%3Cg fill='%23000'%3E%3Ccircle cx='46' cy='10' r='3'/%3E%3Ccircle cx='8' cy='48' r='2.6'/%3E%3Ccircle cx='70' cy='68' r='3'/%3E%3Ccircle cx='52' cy='50' r='2.2'/%3E%3Ccircle cx='4' cy='8' r='2'/%3E%3C/g%3E%3C/svg%3E"); --pf-size: 80px 80px; --pf-opacity: .9; }
+.pf-pat-circuit { --pf-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23000' stroke-width='2'%3E%3Cpath d='M0 18h22l8 8h20l6-6h16'/%3E%3Cpath d='M36 26v22l-8 8v16'/%3E%3Cpath d='M58 20v-20'/%3E%3Cpath d='M0 54h20'/%3E%3Cpath d='M50 26v30h22'/%3E%3C/g%3E%3Cg fill='%23000'%3E%3Ccircle cx='22' cy='18' r='3'/%3E%3Ccircle cx='56' cy='20' r='3'/%3E%3Ccircle cx='20' cy='54' r='3'/%3E%3Ccircle cx='50' cy='56' r='3'/%3E%3C/g%3E%3C/svg%3E"); --pf-size: 72px 72px; --pf-opacity: .5; }
+.pf-pat-dots    { --pf-mask: radial-gradient(circle at 50% 50%, #000 0 3px, transparent 3.5px); --pf-size: 18px 18px; --pf-opacity: .6; }
+.pf-pat-glitter { --pf-mask: radial-gradient(circle at 4px 4px, #000 0 1.3px, transparent 1.8px), radial-gradient(circle at 15px 19px, #000 0 1.3px, transparent 1.8px), radial-gradient(circle at 24px 7px, #000 0 1.6px, transparent 2.1px); --pf-size: 30px 30px; --pf-opacity: .85; }
+.pf-pat-stripes { --pf-mask: repeating-linear-gradient(45deg, #000 0 10px, transparent 10px 20px); --pf-size: auto; --pf-opacity: .85; }
+.pf-pat-checker { --pf-mask: repeating-conic-gradient(#000 0 25%, transparent 0 50%); --pf-size: 28px 28px; --pf-opacity: .8; }
+.pf-pat-grid    { --pf-mask: linear-gradient(#000 1px, transparent 1px), linear-gradient(90deg, #000 1px, transparent 1px); --pf-size: 22px 22px; --pf-opacity: .45; }
+.pf-pat-scanlines { --pf-mask: repeating-linear-gradient(0deg, #000 0 1px, transparent 1px 4px); --pf-size: auto; --pf-opacity: .35; }
+.pf-pat-cyber-grid {
+  --pf-mask: linear-gradient(#000 1.5px, transparent 1.5px), linear-gradient(90deg, #000 1.5px, transparent 1.5px);
+  --pf-size: 34px 34px; --pf-opacity: .8;
+}
+.pf-pat-cyber-grid::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    linear-gradient(to bottom, var(--pf-bg, #0a0014) 0%, transparent 65%),
+    repeating-linear-gradient(0deg, rgba(255,255,255,.05) 0 1px, transparent 1px 3px);
+}
+
+/* ───────── Tarjetas del perfil personalizables (cada variable vacía = aspecto original) ───────── */
+.pf-scope .y2k-panel { background: var(--pf-card, var(--paper)); color: var(--pf-card-fg, var(--paper-fg)); border-color: var(--pf-border, var(--fg)); box-shadow: 4px 4px 0 var(--pf-border, #2a0a3a); }
+.pf-scope .y2k-panel .bg-paper { background: var(--pf-card, var(--paper)); color: var(--pf-card-fg, inherit); }
+.pf-scope .y2k-titlebar { border-bottom-color: var(--pf-border, var(--fg)); }
+.pf-scope.pf-has-title .y2k-titlebar { background: var(--pf-title); color: var(--pf-title-fg, #fff); text-shadow: none; }
