@@ -98,7 +98,7 @@ export function PostCard({ post }: { post: FeedPost }) {
         {post.title && <h2 className="text-2xl font-display">{post.title}</h2>}
         {post.image_url && (
           <div className="border-2 border-foreground inline-block bg-muted p-1">
-            <img src={post.image_url} alt={post.title || "post"} className="max-h-[480px] object-contain"/>
+            <img referrerPolicy="no-referrer" loading="lazy" src={post.image_url} alt={post.title || "post"} className="max-h-[480px] object-contain"/>
           </div>
         )}
         {post.content && (

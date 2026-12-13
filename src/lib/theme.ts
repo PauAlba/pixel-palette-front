@@ -79,7 +79,7 @@ export function themePayload(t: Theme) {
   return {
     customCss: t.custom_css || "",
     backgroundPattern: t.background_pattern || "none",
-    musicUrl: t.music_url && /^https?:\/\//i.test(t.music_url) ? t.music_url : "",
+    musicUrl: t.music_url && /^https:\/\//i.test(t.music_url) ? t.music_url : "",
     backgroundColor: t.background_color,
     textColor: t.text_color,
     accentColor: t.accent_color,

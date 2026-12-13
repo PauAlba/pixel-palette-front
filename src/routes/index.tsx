@@ -121,7 +121,7 @@ function HomePage() {
               <Link key={a.id} to="/u/$username" params={{ username: a.username }} className="!no-underline">
                 <div className="border-2 border-foreground bg-muted p-1 text-center">
                   {a.avatar_url ? (
-                    <img src={a.avatar_url} alt={a.username} className="w-full aspect-square object-cover border border-foreground"/>
+                    <img referrerPolicy="no-referrer" loading="lazy" src={a.avatar_url} alt={a.username} className="w-full aspect-square object-cover border border-foreground"/>
                   ) : (
                     <div className="w-full aspect-square pattern-glitter border border-foreground flex items-center justify-center font-display text-xl">
                       {a.username.slice(0,2)}

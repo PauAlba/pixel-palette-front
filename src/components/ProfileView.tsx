@@ -92,7 +92,7 @@ export function ProfileView({ profile, theme, editable, onUpdated }: {
       if (p.display_name) profilePayload.display_name = p.display_name;
       if (p.bio) profilePayload.bio = p.bio;
       if (p.mood) profilePayload.mood = p.mood;
-      if (p.avatar_url && p.avatar_url.startsWith('http')) profilePayload.avatar_url = p.avatar_url;
+      if (p.avatar_url && p.avatar_url.startsWith('https://')) profilePayload.avatar_url = p.avatar_url;
       if (favArr.length > 0) profilePayload.favorite_artists = favArr;
 
       await apiFetch(`/profiles/me`, {
@@ -157,7 +157,7 @@ export function ProfileView({ profile, theme, editable, onUpdated }: {
               <h1 className="y2k-titlebar m-0 text-base font-normal">@{profile.username}</h1>
               <div className="p-3 text-center bg-paper space-y-2">
                 {profile.avatar_url ? (
-                  <img src={profile.avatar_url} alt="" className="mx-auto w-40 h-40 object-cover border-2 border-foreground"/>
+                  <img referrerPolicy="no-referrer" loading="lazy" src={profile.avatar_url} alt="" className="mx-auto w-40 h-40 object-cover border-2 border-foreground"/>
                 ) : (
                   <div className="mx-auto w-40 h-40 pattern-glitter border-2 border-foreground flex items-center justify-center font-display text-4xl">
                     {profile.username.slice(0,2)}

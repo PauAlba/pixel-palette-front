@@ -62,7 +62,7 @@ function Explore() {
                 <div className="p-3 bg-paper space-y-2">
                   <div className="flex items-center gap-2">
                     {a.avatar_url ? (
-                      <img src={a.avatar_url} alt="" className="w-14 h-14 object-cover border-2 border-foreground"/>
+                      <img referrerPolicy="no-referrer" loading="lazy" src={a.avatar_url} alt="" className="w-14 h-14 object-cover border-2 border-foreground"/>
                     ) : (
                       <div className="w-14 h-14 pattern-checker border-2 border-foreground flex items-center justify-center font-display text-lg">
                         {a.username.slice(0,2)}
