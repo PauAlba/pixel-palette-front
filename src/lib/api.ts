@@ -12,7 +12,7 @@ export async function apiFetch<T = any>(endpoint: string, options: RequestInit =
   const getHeaders = () => {
     const token = localStorage.getItem('accessToken');
     const headers = new Headers(options.headers);
-    headers.set('Content-Type', 'application/json');
+    if (!headers.has('Content-Type')) headers.set('Content-Type', 'application/json');
     if (token) {
       headers.set('Authorization', `Bearer ${token}`);
     }

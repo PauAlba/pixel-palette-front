@@ -1,3 +1,4 @@
+import { ImageUploadButton } from "@/components/ImageUploadButton";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { useAuth } from "@/contexts/AuthContext";
@@ -65,9 +66,13 @@ function NewPost() {
             <input data-testid="post-title-input" className="y2k-input" value={title} onChange={(e)=>setTitle(e.target.value)} />
           </label>
           <label className="block text-sm">
-            <span className="font-bold">image url (optional)</span>
-            <input className="y2k-input" value={imageUrl} onChange={(e)=>setImageUrl(e.target.value)} placeholder="https://…"/>
+            <span className="font-bold">image (optional)</span>
+            <input className="y2k-input" value={imageUrl} onChange={(e)=>setImageUrl(e.target.value)} placeholder="paste an https:// link, or upload a photo →"/>
           </label>
+          <div className="flex items-center gap-2 flex-wrap">
+            <ImageUploadButton onUploaded={setImageUrl} />
+            {imageUrl && <img referrerPolicy="no-referrer" src={imageUrl} alt="preview" className="h-16 border-2 border-foreground object-cover" />}
+          </div>
           <label className="block text-sm">
             <span className="font-bold">your words</span>
             <textarea data-testid="post-content-textarea" className="y2k-input min-h-40" value={content} onChange={(e)=>setContent(e.target.value)} />

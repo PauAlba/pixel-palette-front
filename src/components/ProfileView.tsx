@@ -5,6 +5,7 @@ import { useAuth } from "@/contexts/AuthContext";
 import { toast } from "sonner";
 import { PostCard, type FeedPost } from "./PostCard";
 import { Heart, UserPlus, UserMinus } from "lucide-react";
+import { ImageUploadButton } from "@/components/ImageUploadButton";
 import { normalizeTheme, themePayload, readableOn, PATTERNS, FONTS, PRESETS, type Theme } from "@/lib/theme";
 
 type Profile = {
@@ -220,7 +221,8 @@ export function ProfileView({ profile, theme, editable, onUpdated }: {
                   </div>
                   <label><span className="font-bold">display name</span><input data-cy="display-name-input" className="y2k-input" value={p.display_name ?? ""} onChange={(e)=>setP({...p, display_name: e.target.value})}/></label>
                   <label><span className="font-bold">mood</span><input data-cy="mood-input" className="y2k-input" value={p.mood ?? ""} onChange={(e)=>setP({...p, mood: e.target.value})}/></label>
-                  <label className="md:col-span-2"><span className="font-bold">avatar url</span><input data-cy="avatar-input" className="y2k-input" value={p.avatar_url ?? ""} onChange={(e)=>setP({...p, avatar_url: e.target.value})}/></label>
+                  <label className="md:col-span-2"><span className="font-bold">avatar (https link or upload)</span><input data-cy="avatar-input" className="y2k-input" value={p.avatar_url ?? ""} onChange={(e)=>setP({...p, avatar_url: e.target.value})}/></label>
+                  <div className="md:col-span-2"><ImageUploadButton onUploaded={(url)=>setP({...p, avatar_url: url})} /></div>
                   <label className="md:col-span-2"><span className="font-bold">bio</span><textarea data-cy="bio-input" className="y2k-input min-h-24" value={p.bio} onChange={(e)=>setP({...p, bio: e.target.value})}/></label>
                   <label className="md:col-span-2"><span className="font-bold">favorite artists (comma separated)</span><input data-cy="artists-input" className="y2k-input" value={favs} onChange={(e)=>setFavs(e.target.value)}/></label>
                   <label><span className="font-bold">background color</span><input data-cy="bg-color-input" type="color" className="y2k-input h-10" value={t.background_color} onChange={(e)=>setT({...t, background_color: e.target.value})}/></label>
